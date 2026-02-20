@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Site Blocked — Focus Guard</title>
+  <link rel="stylesheet" href="blocked.css">
+</head>
+<body>
+  <div class="container">
+    <div class="icon-wrap" id="iconWrap">
+      <span id="icon">🚫</span>
+    </div>
+
+    <h1 id="heading">Site Blocked</h1>
+    <p id="domain" class="domain-name"></p>
+    <p id="reason" class="reason-text"></p>
+
+    <div id="limitInfo" class="limit-info hidden">
+      <div class="limit-row">
+        <span class="limit-label">Daily limit</span>
+        <span class="limit-val" id="limitVal"></span>
+      </div>
+      <div class="limit-row">
+        <span class="limit-label">Time used</span>
+        <span class="limit-val" id="usedVal"></span>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn-back" id="goBack">← Go Back</button>
+      <button class="btn-settings" id="openSettings">Settings</button>
+    </div>
+
+    <p class="tagline">Stay focused. You got this.</p>
+  </div>
+
+  <script src="blocked.js"></script>
+</body>
+</html>

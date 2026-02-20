@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Focus Guard</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="header">
+    <div class="logo">
+      <span class="logo-icon">🛡</span>
+      <span class="logo-text">Focus Guard</span>
+    </div>
+    <button class="options-btn" id="openOptions" title="Settings">⚙</button>
+  </div>
+
+  <div id="currentSite" class="current-site hidden">
+    <div class="site-label">Current site</div>
+    <div id="siteChip" class="site-chip"></div>
+  </div>
+
+  <div id="usageSection" class="usage-section hidden">
+    <div class="section-title">Today's Usage</div>
+    <div id="usageBars"></div>
+  </div>
+
+  <div id="emptyState" class="empty-state hidden">
+    <p>No sites configured yet.</p>
+    <p>Open <strong>Settings</strong> to add blocked or time-limited sites.</p>
+  </div>
+
+  <div class="footer">
+    <button class="settings-link" id="openOptions2">Open Settings</button>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

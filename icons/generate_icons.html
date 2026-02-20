@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Focus Guard — Generate Icons</title>
+  <style>
+    body {
+      background: #0f0f1a;
+      color: #e2e8f0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+      gap: 24px;
+    }
+    h1 { color: #6c63ff; font-size: 22px; }
+    p { color: #94a3b8; font-size: 14px; line-height: 1.6; text-align: center; max-width: 440px; }
+    .previews { display: flex; gap: 20px; align-items: flex-end; }
+    canvas { border-radius: 8px; }
+    .group { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .label { font-size: 12px; color: #64748b; }
+    button {
+      background: #6c63ff;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 22px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    button:hover { background: #5a52d5; }
+    .instructions {
+      background: #1a1a2e;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px;
+      padding: 16px 20px;
+      font-size: 13px;
+      color: #94a3b8;
+      line-height: 1.8;
+      max-width: 440px;
+      width: 100%;
+    }
+    .instructions ol { padding-left: 18px; }
+    .instructions li { margin-bottom: 4px; }
+    code { background: rgba(255,255,255,0.07); padding: 1px 5px; border-radius: 4px; color: #e2e8f0; font-family: monospace; }
+  </style>
+</head>
+<body>
+  <h1>🛡 Focus Guard Icon Generator</h1>
+  <p>Click the button below to generate and download the 3 PNG icons needed for the extension.</p>
+
+  <div class="previews">
+    <div class="group">
+      <canvas id="c16" width="16" height="16"></canvas>
+      <span class="label">16×16</span>
+    </div>
+    <div class="group">
+      <canvas id="c48" width="48" height="48"></canvas>
+      <span class="label">48×48</span>
+    </div>
+    <div class="group">
+      <canvas id="c128" width="128" height="128"></canvas>
+      <span class="label">128×128</span>
+    </div>
+  </div>
+
+  <button id="downloadAll">⬇ Download All 3 Icons</button>
+
+  <div class="instructions">
+    <strong style="color:#e2e8f0">After downloading:</strong>
+    <ol>
+      <li>Move the 3 files into the <code>icons/</code> folder of the extension</li>
+      <li>Open <code>chrome://extensions/</code> → click <strong>Reload</strong> on Focus Guard</li>
+      <li>The extension icon should now appear in your toolbar</li>
+    </ol>
+    <br>
+    <strong style="color:#e2e8f0">File names expected:</strong><br>
+    <code>icon16.png</code>, <code>icon48.png</code>, <code>icon128.png</code>
+  </div>
+
+  <script>
+    function drawIcon(canvas) {
+      const size = canvas.width;
+      const ctx = canvas.getContext('2d');
+      const r = size / 2;
+
+      // Background circle
+      const grad = ctx.createRadialGradient(r, r * 0.85, 0, r, r, r);
+      grad.addColorStop(0, '#1a1a2e');
+      grad.addColorStop(1, '#0f0f1a');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(r, r, r, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Shield shape
+      ctx.save();
+      ctx.scale(size / 128, size / 128);
+      const cx = 64, cy = 64;
+
+      ctx.beginPath();
+      ctx.moveTo(cx, 14);
+      ctx.bezierCurveTo(cx + 38, 22, cx + 48, 42, cx + 48, 58);
+      ctx.bezierCurveTo(cx + 48, 82, cx + 22, 98, cx, 110);
+      ctx.bezierCurveTo(cx - 22, 98, cx - 48, 82, cx - 48, 58);
+      ctx.bezierCurveTo(cx - 48, 42, cx - 38, 22, cx, 14);
+      ctx.closePath();
+
+      // Shield gradient fill
+      const shieldGrad = ctx.createLinearGradient(cx - 48, 14, cx + 48, 110);
+      shieldGrad.addColorStop(0, '#7c74ff');
+      shieldGrad.addColorStop(1, '#6c63ff');
+      ctx.fillStyle = shieldGrad;
+      ctx.fill();
+
+      // Shield border glow
+      ctx.strokeStyle = 'rgba(255,255,255,0.2)';
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      // Checkmark
+      if (size >= 48) {
+        ctx.beginPath();
+        ctx.moveTo(cx - 18, cy);
+        ctx.lineTo(cx - 4, cy + 16);
+        ctx.lineTo(cx + 22, cy - 14);
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = size >= 96 ? 9 : 7;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.stroke();
+      } else {
+        // Simpler mark for tiny icon
+        ctx.beginPath();
+        ctx.moveTo(cx - 14, cy + 2);
+        ctx.lineTo(cx - 2, cy + 14);
+        ctx.lineTo(cx + 18, cy - 12);
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 8;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.stroke();
+      }
+
+      ctx.restore();
+    }
+
+    const canvases = [
+      document.getElementById('c16'),
+      document.getElementById('c48'),
+      document.getElementById('c128'),
+    ];
+
+    canvases.forEach(drawIcon);
+
+    document.getElementById('downloadAll').addEventListener('click', () => {
+      const sizes = [16, 48, 128];
+      sizes.forEach((size, i) => {
+        const link = document.createElement('a');
+        link.download = `icon${size}.png`;
+        link.href = canvases[i].toDataURL('image/png');
+        link.click();
+      });
+    });
+  </script>
+</body>
+</html>

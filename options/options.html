@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Focus Guard — Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <div class="logo">
+        <span class="logo-icon">🛡</span>
+        <h1>Focus Guard</h1>
+      </div>
+      <p class="subtitle">Block distracting sites and manage your time</p>
+    </header>
+
+    <!-- Blocked Sites -->
+    <section class="card">
+      <div class="card-header">
+        <h2>🚫 Blocked Sites</h2>
+        <span class="badge" id="blockedCount">0</span>
+      </div>
+      <p class="card-desc">These sites will always be blocked. Enter the domain only (e.g. <code>reddit.com</code>).</p>
+
+      <div class="add-row">
+        <input type="text" id="blockedInput" placeholder="domain.com" autocomplete="off" spellcheck="false">
+        <button class="btn-add" id="addBlocked">Add</button>
+      </div>
+
+      <ul class="site-list" id="blockedList">
+        <li class="empty-item">No blocked sites yet.</li>
+      </ul>
+    </section>
+
+    <!-- Time-Limited Sites -->
+    <section class="card">
+      <div class="card-header">
+        <h2>⏱ Time-Limited Sites</h2>
+        <span class="badge" id="limitedCount">0</span>
+      </div>
+      <p class="card-desc">Set a daily time limit per site. Tracking resets at midnight.</p>
+
+      <div class="add-row">
+        <input type="text" id="limitedInput" placeholder="domain.com" autocomplete="off" spellcheck="false">
+        <input type="number" id="limitMinutes" placeholder="min" min="1" max="1440" value="60">
+        <button class="btn-add" id="addLimited">Add</button>
+      </div>
+
+      <ul class="site-list" id="limitedList">
+        <li class="empty-item">No time-limited sites yet.</li>
+      </ul>
+    </section>
+
+    <!-- Usage Stats -->
+    <section class="card">
+      <div class="card-header">
+        <h2>📊 Usage — Last 7 Days</h2>
+        <button class="btn-ghost" id="refreshStats">Refresh</button>
+      </div>
+
+      <div id="statsContainer">
+        <table class="stats-table" id="statsTable">
+          <thead>
+            <tr>
+              <th>Domain</th>
+              <th>Today</th>
+              <th>Yesterday</th>
+              <th>7-Day Total</th>
+            </tr>
+          </thead>
+          <tbody id="statsBody">
+            <tr><td colspan="4" class="no-data">No usage data yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div id="saveToast" class="toast hidden">✓ Settings saved</div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>
